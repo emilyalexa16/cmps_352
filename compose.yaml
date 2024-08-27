@@ -9,19 +9,15 @@ services:
       - type: bind
         source: .
         target: /usr/local/src
-    command: ["/bin/bash"]
   client:
     build: .
     image: ubuntu-os
     working_dir: /usr/local/src
     networks:
       - os
-    ports:
-      - 43000:43000
     volumes:
       - type: bind
         source: .
         target: /usr/local/src
-    command: ["/bin/bash"]
 networks:
   os:
