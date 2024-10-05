@@ -1,0 +1,89 @@
+=======test case input 1: 
+this is a test with perfect input
+
+--output
+Write something: # of Tokens:7
+Tokens: 
+this
+is
+a
+test
+with
+perfect
+input
+=======test case input 2: 
+test with trailing spaces    
+
+--output
+Write something: # of Tokens:4
+Tokens: 
+test
+with
+trailing
+spaces
+=======test case input 3: 
+test with trailing tabs         
+
+--output
+Write something: # of Tokens:4
+Tokens: 
+test
+with
+trailing
+tabs
+=======test case input 4: 
+    test starting with spaces
+
+--output
+Write something: # of Tokens:4
+Tokens: 
+test
+starting
+with
+spaces
+=======test case input 5: 
+                test starting with tabs
+
+--output
+Write something: # of Tokens:4
+Tokens: 
+test
+starting
+with
+tabs
+=======test case input 6: 
+test with   spaces      and     tabs in between
+
+--output
+Write something: # of Tokens:7
+Tokens: 
+test
+with
+spaces
+and
+tabs
+in
+between
+=======test case input 7: 
+           This           is a test with &
+
+--output
+Write something: # of Tokens:6
+Tokens: 
+This
+is
+a
+test
+with
+&
+=======test case input 8: 
+test
+
+--output
+Write something: # of Tokens:1
+Tokens: 
+test
+=======test case input 9: 
+--output
+Write something: # of Tokens:0
+Tokens: 
