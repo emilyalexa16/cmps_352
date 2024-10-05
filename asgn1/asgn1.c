@@ -7,7 +7,7 @@ void print(char **tokenList);
 void freeList(char **tokenList);
 
 int main() {
-	char *str;
+	char *str = NULL;
 	size_t strsize = 0;
 
 	printf("Write something: ");
@@ -19,26 +19,26 @@ int main() {
 	print(tokenList);
 
 	freeList(tokenList);
+	free(str);
 
 	return 0;
 }
 
 char ** parse (char * string) {
-	char **tokenList; 
-	size_t len = strlen(string);
-	tokenList = malloc(len * sizeof(char*));
-	char *token;
-       	token = strtok(string, " \t\n");
+	char **tokenList;
+	size_t listLen = 20;
+	tokenList = malloc(listLen * sizeof(char*));
+
+       	char *token = strtok(string, " \t\n");
+
 	int i = 0;
-	if (token == NULL || strcmp(token, "") == 0) {
-		tokenList[i] = NULL;
-	} else {
-		while(token != NULL) {
-			tokenList[i] = token;
-			token = strtok(NULL, " \t\n");
-			i++;
-		}
+	while(token != NULL) {	
+		tokenList[i]  = malloc(strlen(token) * sizeof(char));
+		strcpy(tokenList[i], token);
+		token = strtok(NULL, " \t\n");
+		i++;
 	}
+	tokenList[i] = NULL;
 	return tokenList;
 }
 
@@ -57,5 +57,11 @@ void print(char **tokenList) {
 }
 
 void freeList(char **tokenList) {
-	free(tokenList);	
+	int i = 0;
+	while (tokenList[i] != NULL) {
+		free(tokenList[i]);
+		i++;
+	}
+	free(tokenList);
 }
+
