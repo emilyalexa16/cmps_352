@@ -1,3 +1,9 @@
+/* my-shell.c: My Simple Shell
+* Compile: gcc -o my-shell my-shell.c
+* Run: ./my-shell
+* Description: This program simulates a shell in the UNIX operating system.
+*/
+
 #include <stdio.h>
 #include <sys/wait.h>
 #include <string.h>
