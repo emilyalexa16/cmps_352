@@ -1,54 +1,40 @@
-# A Client-Server Dev Environment and a Client-Server Sample App
+### Purpose of This Project
 
-This project may be used to set up a development for client-service applications using Linux Operating System and the project shows a simple client-server application using sockets in the C programming language. The server listens to TCP connections at a socket and then serves either requests for local text files or accepts a message from the client. The server may only terminate when the user enters CTRL + C. 
+This project is for students in CMPS 352, Fall 2024. The project contains files and directories for two purpose: assignment submissions and Ubuntu machines. Regarding assignment submissions, a set of directories are created for students to add source code file and other artifacts. The directories are named in the format of __asgn#__, where # is the assignment number. Two files (Dockerfile and compoose.yaml) are included for students to run Ubuntu machines as Docker containers on their own machines. 
 
-## Start an Ubuntu machine as server and Ubuntu machines as clients. 
+### Assignment submissions
 
-### To start a Ubuntu machine to run the server
-
-```
-docker compose run --rm --name server server
-```
-
-### To start Ubuntu machines to run the client 
+First, each student should find or create a directory which is the parent directory the project. let's assume it is name fall2024. Then, in the fall2024 directory, use the following command to git-clone the project that has created for each student. 
 
 ```
-docker compose run --rm --name client1 client
-```
+git clone  <URL>
+````
 
-Each client requires to use a different container name, i.e., change client1 to client2, client3, etc. 
-
-### Compile the server and the client programs
-
-The sample application is in _client-server_ directory. You may compile the programs on either the Ubuntu server machine or a client machine. 
+You should see a directory named cs352 in fall2024. Change into the directory, you shoud find the following files and directories
 
 ```
-cd client-server
-gcc -o server server.c server-helper.c
-gcc -o client client.c client-helper.c
+   cs352
+      |-> asgn1
+         |-- README.md
+      |-> asgn2
+      |-- Dockerfile
+      |-- compose.yaml
+      |-- README.md
 ```
 
-### Start the application server
+The asgn1 and asgn2 are directories for our programming assignment 1 and 2, respectively. 
 
-In the _client-server_ directory on the Ubuntu server machine, enter:
+### Running Ubuntu "Machines"
+
+The double quotes surrounding the word machines are to show that it is not a real Ubuntu virtual machine. It is actually a Docker container, which gives a perception that it were a virtual machine. To start an Ubuntu, in the cs352 directory, enter the following in a Termial (on Mac) or PowerShell (on Windows) in the cs352 directory:
 
 ```
-./server 41000
+docker compose run --rm --name ubuntu server
 ```
 
-You may use any non-privileged port for the applciation server to listen to.
+You should see the prompt look like: `root@52c14702be4b:/usr/local/src#`.
 
-### Start an application client
+You should see all the files/directories in the cs352 directoy of the host machine. You can change into the directory, e.g., `asgn1` for assignment 1, and use the text editor `vi` to create/edit your code. You can use the `gcc` C compiler to compile your C code and run the program. 
 
-In the _client-server_ directory on an Ubunto client machine, enter
-```
-./client server 41000 client-helper.h
-```
-
-_server_: container name of the Ubuntu server. The name is defined in compose.yaml.
-
-_41000_: port the application server listens to. 
-
-_client-helper.h_: a file in the current directory. It can be any file in the directory
-
+Once you are done with your work, you can enter `exit` to terminate the Ubuntu machine. 
 

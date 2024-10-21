@@ -1,4 +1,4 @@
-#Purpose of the Project
+# A Client-Server Dev Environment and a Client-Server Sample App
 
 This project may be used to set up a development for client-service applications using Linux Operating System and the project shows a simple client-server application using sockets in the C programming language. The server listens to TCP connections at a socket and then serves either requests for local text files or accepts a message from the client. The server may only terminate when the user enters CTRL + C. 
 
