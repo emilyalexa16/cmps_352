@@ -5,11 +5,15 @@
    To demo the whole system, you must:
    1. compile the server program:
         gcc -o server server.c server-helper.c
-   2. run the program on freebsd1: ./server 41000 
+   2. run the program on freebsd1: 
+         ./server HOST 41000 
+            HOST: the domain name or IP of the server host
+         e.g., ./server 172.30.129.135 41000
    3. compile the client program:
         gcc -o client client.c client-helper.c
    4. run the client on HOST: 
          ./client HOST 41000 myweb.html
+         e.g., ./client 172.30.129.135 41000 client-helper.h
 
         HOST: the domain name or IP of the server host
         PORT: the socket port of the server.
@@ -38,7 +42,6 @@
 #include <pthread.h>
 #include "server-helper.h"
 
-#define HOST "server"
 #define BACKLOG 10
 #define BUFFER_SIZE 256
 #define HTTP_REQUEST_TYPE 1
@@ -53,7 +56,7 @@ int main(int argc, char *argv[]) {
    int http_sock_fd;			// http server socket
    int reply_sock_fd;  	                // client connection 
 
-   http_sock_fd = start_server(HOST, argv[1], BACKLOG);
+   http_sock_fd = start_server(argv[1], argv[2], BACKLOG);
 
    if (http_sock_fd ==-1) {
       printf("start server error\n");

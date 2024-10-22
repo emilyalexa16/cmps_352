@@ -33,7 +33,7 @@ gcc -o client client.c client-helper.c
 In the _client-server_ directory on the Ubuntu server machine, enter:
 
 ```
-./server 41000
+./server server 41000
 ```
 
 You may use any non-privileged port for the applciation server to listen to.
@@ -51,4 +51,57 @@ _41000_: port the application server listens to.
 
 _client-helper.h_: a file in the current directory. It can be any file in the directory
 
+## Running the Remote Server at AWS
+
+### Download AWS VPN Client and Configuration. 
+
+Click the following link to download, install, configure the app. 
+
+https://scranton.edu/apps/aws
+
+### Connect to the AWS VPN
+
+Run the AWS VPN client and connect to the VPN 
+
+### Test your connect by ogging into the remote machine (a FreeBSD machine)
+
+```
+ssh yourfirstname-yourlastname@172.30.129.135
+exit
+```
+### Secure-copying files to the remote machine
+
+```
+scp client-server/server* yourfirstname-yourlastname@172.30.129.135:/usr/home/yourfirstname-yourlastname/.
+```
+### Compiling and starting the app server on the remote machine
+
+```
+ssh yourfirstname-yourlastname@172.30.129.135
+cd client-server
+gcc -o server server.c server-helper.c
+./server 172.30.129.135 41000
+```
+
+### Run the app client on a local Ubuntu 
+
+Start another Terminal/PowerShell on your local machine, enter:
+
+```
+docker compose run --rm --name remoteclient1 remoteclient
+cd client-server
+make
+./client 172.30.129.135 41000 client-helper.h
+```
+### exit from the remote machine
+
+Kill the app server by pressing CTRL + c
+
+```
+exit
+```
+
+### Disconnect the VPN
+
+Your VPN connection incurs cost to the University. so please DISCONNECT the VPN once it is no longer needed. 
 

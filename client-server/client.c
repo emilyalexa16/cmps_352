@@ -2,6 +2,7 @@
 ** a simple web browser
 ** compile: gcc -o client client.c client-helper.c
 ** run: client HOST PORT myweb.html
+**    e.g., ./client 172.30.129.135 41000 client-helper.h
 **
 ** HOST: the domain name or IP of the server host 
 ** PORT: the socket port of the server. 
