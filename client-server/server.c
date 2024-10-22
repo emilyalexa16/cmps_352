@@ -1,6 +1,6 @@
 /*
 ** A simple Server
-   This program runs together with client-thread-main-2021.c as one system.
+   This program runs together with client.c as one system.
 
    To demo the whole system, you must:
    1. compile the server program:
